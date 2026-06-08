@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #E31837;
+  --color-brand-red-dark: #B01228;
+  --color-brand-red-light: #FF3350;
+  --color-brand-cream: #FDF8F3;
+  --color-brand-char: #1A1A1A;
+  --color-brand-mid: #4A4A4A;
+  --color-brand-mu: #8A8A8A;
+  --color-brand-brd: #EDE8E2;
+  --color-brand-grn: #1A7A4A;
+  --color-brand-amb: #C97B00;
+  --color-brand-blu: #4A6BD8;
+  --color-points-blu: #4A6BD8;
+  --color-points-blu-dark: #3A56C0;
+  --color-brand-cbg: #F0EBE5;
+  --color-brand-gld: #C8960C;
+  --color-brand-orange: #F47920;
+
+  --font-display: "Playfair Display", serif;
+  --font-mono: "DM Mono", ui-monospace, Consolas, monospace;
+}
+
+@layer base {
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: "Trebuchet MS", Trebuchet, sans-serif;
+    background: #111;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  * {
+    box-sizing: border-box;
+  }
+}
+
+/* Hide scrollbars visually in the chat / cart panes so the left and right
+   margins inside the phone frame stay perfectly symmetric. Scrolling still
+   works via touch / wheel / keyboard. */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .4; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes pop {
+  0% { transform: scale(.7); opacity: 0; }
+  60% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes pay-fill {
+  0% { width: 0; }
+  60% { width: 80%; }
+  90% { width: 95%; }
+  100% { width: 100%; }
+}
+@keyframes pay-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227,24,55,.4); }
+  50% { box-shadow: 0 0 0 14px rgba(227,24,55,0); }
+}
+@keyframes online-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .38; }
+}
+
+@keyframes demo-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(227,24,55,.55), 0 0 0 0 rgba(227,24,55,.15); }
+  55%       { box-shadow: 0 0 0 5px rgba(227,24,55,.18), 0 0 0 10px rgba(227,24,55,.06); }
+}
+@keyframes demo-glow-white {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,.6), 0 0 0 0 rgba(255,255,255,.2); }
+  55%       { box-shadow: 0 0 0 5px rgba(255,255,255,.22), 0 0 0 11px rgba(255,255,255,.07); }
+}
+.animate-demo-glow       { animation: demo-glow 1.9s ease-in-out infinite; }
+.animate-demo-glow-white { animation: demo-glow-white 1.9s ease-in-out infinite; }
+
+.animate-fade-up { animation: fade-up .25s ease forwards; }
+.animate-pop { animation: pop .38s ease; }
+.animate-pay-pulse { animation: pay-pulse 1.4s ease-in-out infinite; }
+.animate-pay-fill { animation: pay-fill 2s ease forwards; }
+.animate-online-blink { animation: online-blink 2.5s ease infinite; }
+.animate-typing-bounce { animation: typing-bounce 1.2s ease-in-out infinite; }
